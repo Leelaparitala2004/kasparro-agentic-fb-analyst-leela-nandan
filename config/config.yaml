@@ -1,0 +1,47 @@
+# Python & Runtime
+python: "3.10"
+random_seed: 42
+
+# Data Settings
+data:
+  use_sample_data: true               # set false when using full CSV
+  full_data_path: "DATA_CSV"          # read from environment variable
+  sample_data_path: "data/sample_fb_ads.csv"
+  summarize_rows: 500                 # number of rows to summarize for LLM
+
+# Insight/Evaluation Settings
+analysis:
+  confidence_min: 0.60                # minimum confidence to accept a hypothesis
+  max_hypotheses: 5                   # max hypotheses planner can request
+  evaluator_retries: 2                # re-run evaluator when confidence too low
+
+# Creative Generation
+creatives:
+  max_recommendations: 5
+  grounding_fields:
+    - headline
+    - primary_text
+    - description
+    - call_to_action
+
+# File Output Paths
+outputs:
+  insights: "reports/insights.json"
+  creatives: "reports/creatives.json"
+  report: "reports/report.md"
+  logs: "logs/"
+
+# Observability
+observability:
+  enable_langfuse: false
+  langfuse:
+    public_key: ""
+    secret_key: ""
+    host: "https://cloud.langfuse.com"
+
+# Model Provider
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"       # or "gpt-4.1", "gpt-4.1-mini"
+  temperature: 0.1
+  max_tokens: 2048
